@@ -1,0 +1,33 @@
+{%- paginate blog.articles by 9 -%}
+  <section class="page-width section">
+    <h1 class="page-title">{{ blog.title | escape }}</h1>
+    <ul class="article-grid" role="list">
+      {%- for article in blog.articles -%}
+        <li>
+          <a href="{{ article.url }}" class="article-card">
+            {%- if article.image -%}
+              <div class="article-card__media">
+                {{ article.image | image_url: width: 800 | image_tag: widths: '400,600,800', sizes: '(min-width: 750px) 33vw, 100vw', loading: 'lazy' }}
+              </div>
+            {%- endif -%}
+            <p class="muted">{{ article.published_at | time_tag: format: 'date' }}</p>
+            <h2 class="article-card__title">{{ article.title | escape }}</h2>
+            <p>{{ article.excerpt_or_content | strip_html | truncatewords: 30 }}</p>
+            <span class="link-arrow">{{ 'blogs.read_more' | t }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if paginate.pages > 1 -%}
+      <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">{{ paginate | default_pagination }}</nav>
+    {%- endif -%}
+  </section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Blog posts",
+  "class": "section-main-blog",
+  "settings": []
+}
+{% endschema %}

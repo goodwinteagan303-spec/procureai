@@ -1,0 +1,29 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "about": {
+          "type": "text",
+          "settings": {
+            "heading": "About us",
+            "text": "<p>Tell customers who you are and why you started this store. A real story beats a generic one.</p>"
+          }
+        },
+        "help": {
+          "type": "link_list",
+          "settings": { "heading": "Help", "menu": "footer" }
+        },
+        "social": {
+          "type": "social",
+          "settings": { "heading": "Follow us" }
+        }
+      },
+      "block_order": ["about", "help", "social"],
+      "settings": { "show_payment_icons": true, "business_location": "Proudly Canadian-owned" }
+    }
+  },
+  "order": ["footer"]
+}

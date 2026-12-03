@@ -1,0 +1,89 @@
+{%- liquid
+  assign menu = linklists[section.settings.menu]
+  assign logo_style = 'max-width: ' | append: section.settings.logo_width | append: 'px'
+-%}
+<header class="site-header{% if section.settings.sticky %} site-header--sticky{% endif %}" {{ section.shopify_attributes }}>
+  <div class="page-width site-header__inner">
+    <button type="button" class="icon-button menu-toggle" aria-controls="SiteNav" aria-expanded="false" data-menu-toggle>
+      <span class="menu-toggle__open">{% render 'icon', name: 'menu' %}</span>
+      <span class="menu-toggle__close">{% render 'icon', name: 'close' %}</span>
+      <span class="visually-hidden">{{ 'header.menu' | t }}</span>
+    </button>
+
+    {%- if request.page_type == 'index' -%}<h1 class="site-logo">{%- else -%}<div class="site-logo">{%- endif -%}
+      <a href="{{ routes.root_url }}" class="site-logo__link">
+        {%- if section.settings.logo != blank -%}
+          {{
+            section.settings.logo
+            | image_url: width: 600
+            | image_tag:
+              widths: '150,300,450,600',
+              sizes: '(min-width: 750px) 300px, 150px',
+              loading: 'eager',
+              class: 'site-logo__img',
+              style: logo_style
+          }}
+        {%- else -%}
+          <span class="site-logo__text">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    {%- if request.page_type == 'index' -%}</h1>{%- else -%}</div>{%- endif -%}
+
+    <nav id="SiteNav" class="site-nav" aria-label="{{ 'header.main_navigation' | t }}" data-site-nav>
+      <ul class="site-nav__list" role="list">
+        {%- for link in menu.links -%}
+          <li class="site-nav__item">
+            {%- if link.links.size > 0 -%}
+              <details class="site-nav__dropdown">
+                <summary class="site-nav__link{% if link.child_active or link.active %} is-active{% endif %}">
+                  {{ link.title | escape }} {% render 'icon', name: 'chevron-down' %}
+                </summary>
+                <ul class="site-nav__submenu" role="list">
+                  <li><a href="{{ link.url }}" class="site-nav__sublink">{{ 'header.shop_all' | t: title: link.title }}</a></li>
+                  {%- for child in link.links -%}
+                    <li>
+                      <a href="{{ child.url }}" class="site-nav__sublink"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a href="{{ link.url }}" class="site-nav__link{% if link.active %} is-active{% endif %}"{% if link.current %} aria-current="page"{% endif %}>
+                {{- link.title | escape -}}
+              </a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="site-header__icons">
+      <a href="{{ routes.search_url }}" class="icon-button">
+        {% render 'icon', name: 'search' %}<span class="visually-hidden">{{ 'header.search' | t }}</span>
+      </a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" class="icon-button hide-mobile">
+          {% render 'icon', name: 'account' %}<span class="visually-hidden">{{ 'header.account' | t }}</span>
+        </a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="icon-button cart-link">
+        {% render 'icon', name: 'cart' %}
+        <span class="visually-hidden">{{ 'header.cart' | t }}</span>
+        <span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 300, "step": 10, "unit": "px", "default": 140 },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "checkbox", "id": "sticky", "label": "Stick to top when scrolling", "default": true }
+  ]
+}
+{% endschema %}

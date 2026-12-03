@@ -1,0 +1,103 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Northbound",
+    "theme_version": "1.0.0",
+    "theme_author": "Northbound",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      { "type": "color", "id": "color_background", "label": "Background", "default": "#FFFFFF" },
+      { "type": "color", "id": "color_surface", "label": "Surface (cards, panels)", "default": "#F5F3EF" },
+      { "type": "color", "id": "color_text", "label": "Text", "default": "#1B1F23" },
+      { "type": "color", "id": "color_muted", "label": "Muted text", "default": "#5C6670" },
+      { "type": "color", "id": "color_border", "label": "Borders", "default": "#E2DED6" },
+      { "type": "color", "id": "color_accent", "label": "Accent (buttons, links)", "default": "#B3261E" },
+      { "type": "color", "id": "color_accent_contrast", "label": "Text on accent", "default": "#FFFFFF" },
+      { "type": "color", "id": "color_sale", "label": "Sale price / badge", "default": "#B3261E" },
+      { "type": "color", "id": "color_announcement_bg", "label": "Announcement bar background", "default": "#1B1F23" },
+      { "type": "color", "id": "color_announcement_text", "label": "Announcement bar text", "default": "#FFFFFF" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "System fonts load instantly, which helps page speed and conversion. Paste a different CSS font stack if you install web fonts."
+      },
+      {
+        "type": "text",
+        "id": "font_stack_body",
+        "label": "Body font stack",
+        "default": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+      },
+      {
+        "type": "text",
+        "id": "font_stack_heading",
+        "label": "Heading font stack",
+        "default": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "page_width", "label": "Page width", "min": 1000, "max": 1600, "step": 20, "unit": "px", "default": 1240 },
+      { "type": "range", "id": "border_radius", "label": "Corner radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 8 }
+    ]
+  },
+  {
+    "name": "Prices & cart",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_currency_code",
+        "label": "Show currency code (e.g. $29.99 CAD)",
+        "info": "Recommended in Canada: shoppers often assume a bare $ means USD.",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "cart_behavior",
+        "label": "When a product is added to cart",
+        "options": [
+          { "value": "message", "label": "Stay on page and show a confirmation" },
+          { "value": "redirect", "label": "Go to the cart page" }
+        ],
+        "default": "message"
+      },
+      {
+        "type": "range",
+        "id": "free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "info": "In your store currency (CAD). Must match the free-shipping rate set in Settings > Shipping and delivery. Set to 0 to hide the progress bar.",
+        "min": 0,
+        "max": 250,
+        "step": 5,
+        "unit": "$",
+        "default": 75
+      },
+      { "type": "checkbox", "id": "show_cart_note", "label": "Show order note field on cart page", "default": false }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      { "type": "text", "id": "social_instagram", "label": "Instagram URL" },
+      { "type": "text", "id": "social_tiktok", "label": "TikTok URL" },
+      { "type": "text", "id": "social_facebook", "label": "Facebook URL" },
+      { "type": "text", "id": "social_youtube", "label": "YouTube URL" },
+      { "type": "text", "id": "social_pinterest", "label": "Pinterest URL" }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Favicon image", "info": "32 x 32px .png recommended" }
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+{%- liquid
+  assign networks = 'instagram,tiktok,facebook,youtube,pinterest' | split: ','
+-%}
+<ul class="social-links" role="list">
+  {%- for network in networks -%}
+    {%- assign key = 'social_' | append: network -%}
+    {%- assign url = settings[key] -%}
+    {%- if url != blank -%}
+      <li><a href="{{ url }}" target="_blank" rel="noopener">{{ network | capitalize }}</a></li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

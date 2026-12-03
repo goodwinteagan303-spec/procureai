@@ -1,0 +1,44 @@
+{%- comment -%}
+  Renders a simple line icon.
+  Usage: {% render 'icon', name: 'truck' %}
+{%- endcomment -%}
+<svg class="icon icon--{{ name }}" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  {%- case name -%}
+    {%- when 'menu' -%}
+      <path d="M3 6h18M3 12h18M3 18h18"/>
+    {%- when 'close' -%}
+      <path d="M6 6l12 12M18 6L6 18"/>
+    {%- when 'cart' -%}
+      <path d="M6 7h13l-1.5 9h-10z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.25"/><circle cx="17" cy="20" r="1.25"/>
+    {%- when 'search' -%}
+      <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+    {%- when 'account' -%}
+      <circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>
+    {%- when 'truck' -%}
+      <path d="M1 6h13v10H1z"/><path d="M14 9h4l4 4v3h-8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>
+    {%- when 'return' -%}
+      <path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 010 10h-3"/>
+    {%- when 'shield' -%}
+      <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>
+    {%- when 'lock' -%}
+      <rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/>
+    {%- when 'chat' -%}
+      <path d="M21 12a8 8 0 01-11.6 7.1L4 21l1.9-5.4A8 8 0 1121 12z"/>
+    {%- when 'leaf' -%}
+      <path d="M12 2l1.8 4.2 3-1.2-.6 4.6 3.8-.6-2 3 2 1.6-5 1.4.4 3.2-3.4-1.6-3.4 1.6.4-3.2-5-1.4 2-1.6-2-3 3.8.6-.6-4.6 3 1.2z"/><path d="M12 15v7"/>
+    {%- when 'star' -%}
+      <path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>
+    {%- when 'check' -%}
+      <path d="M5 12l5 5L20 7"/>
+    {%- when 'clock' -%}
+      <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+    {%- when 'chevron-down' -%}
+      <path d="M6 9l6 6 6-6"/>
+    {%- when 'minus' -%}
+      <path d="M5 12h14"/>
+    {%- when 'plus' -%}
+      <path d="M12 5v14M5 12h14"/>
+    {%- else -%}
+      <circle cx="12" cy="12" r="9"/>
+  {%- endcase -%}
+</svg>

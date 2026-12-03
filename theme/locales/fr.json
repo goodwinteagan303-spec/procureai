@@ -1,0 +1,122 @@
+{
+  "general": {
+    "page": "Page {{ page }}",
+    "view_all": "Tout voir",
+    "continue_shopping": "Continuer vos achats",
+    "pagination": "Pagination",
+    "rating": "Note de {{ rating }} sur 5",
+    "404_title": "Page introuvable",
+    "404_text": "La page que vous cherchez n'existe pas ou a été déplacée."
+  },
+  "accessibility": {
+    "skip_to_content": "Passer au contenu",
+    "announcements": "Annonces"
+  },
+  "header": {
+    "menu": "Menu",
+    "main_navigation": "Navigation principale",
+    "shop_all": "Tout magasiner : {{ title }}",
+    "search": "Recherche",
+    "account": "Compte",
+    "cart": "Panier"
+  },
+  "products": {
+    "add_to_cart": "Ajouter au panier",
+    "adding": "Ajout en cours…",
+    "added": "Ajouté à votre panier.",
+    "view_cart": "Voir le panier",
+    "add_error": "Désolé, nous n'avons pas pu ajouter cet article. Veuillez réessayer.",
+    "sold_out": "Épuisé",
+    "unavailable": "Non disponible",
+    "sale": "Solde",
+    "sale_price": "Prix réduit",
+    "regular_price": "Prix régulier",
+    "from_price_html": "À partir de {{ price }}",
+    "save": "Économisez {{ percent }} %",
+    "quantity": "Quantité",
+    "decrease_quantity": "Diminuer la quantité",
+    "increase_quantity": "Augmenter la quantité",
+    "view_media": "Voir l'image {{ number }}",
+    "taxes_included": "Taxes incluses.",
+    "taxes_excluded": "TPS/TVH calculée à la caisse.",
+    "delivery_estimate": "Commandez maintenant — livraison entre le {start} et le {end}",
+    "delivery_fallback": "Livraison en {{ min }} à {{ max }} jours ouvrables",
+    "rating_summary": "{{ rating }} sur 5 ({{ reviews }} avis)",
+    "placeholder_title": "Votre produit"
+  },
+  "collections": {
+    "all_title": "Collections",
+    "product_count": {
+      "one": "{{ count }} produit",
+      "other": "{{ count }} produits"
+    },
+    "sort_by": "Trier par",
+    "apply": "Appliquer",
+    "empty": "Aucun produit pour le moment."
+  },
+  "cart": {
+    "title": "Votre panier",
+    "empty": "Votre panier est vide.",
+    "product": "Produit",
+    "price": "Prix",
+    "quantity": "Quantité",
+    "total": "Total",
+    "remove": "Retirer",
+    "subtotal": "Sous-total",
+    "taxes_included": "Taxes incluses. Livraison calculée à la caisse.",
+    "taxes_excluded": "TPS/TVH et livraison calculées à la caisse.",
+    "update": "Mettre à jour",
+    "checkout": "Passer à la caisse",
+    "note": "Note de commande",
+    "free_shipping_remaining_html": "Plus que <strong>{{ amount }}</strong> pour la livraison gratuite.",
+    "free_shipping_unlocked": "Vous avez droit à la livraison gratuite!"
+  },
+  "search": {
+    "title": "Recherche",
+    "placeholder": "Rechercher des produits",
+    "submit": "Rechercher",
+    "results": {
+      "one": "{{ count }} résultat pour « {{ terms }} »",
+      "other": "{{ count }} résultats pour « {{ terms }} »"
+    },
+    "no_results": "Aucun résultat pour « {{ terms }} ». Essayez un autre mot."
+  },
+  "newsletter": {
+    "email": "Adresse courriel",
+    "subscribe": "S'abonner",
+    "success": "Merci de votre abonnement! Consultez votre boîte de réception."
+  },
+  "contact": {
+    "name": "Nom",
+    "email": "Courriel",
+    "order_number": "Numéro de commande (facultatif)",
+    "message": "Message",
+    "send": "Envoyer",
+    "success": "Merci! Nous vous répondrons d'ici un jour ouvrable."
+  },
+  "blogs": {
+    "read_more": "Lire la suite",
+    "by": "Par {{ author }}",
+    "back": "Retour à {{ title }}"
+  },
+  "footer": {
+    "country": "Pays/région",
+    "language": "Langue",
+    "update": "Mettre à jour",
+    "payment_methods": "Modes de paiement"
+  },
+  "password": {
+    "opening_soon": "Ouverture prochaine. Laissez votre courriel pour être avisé du lancement.",
+    "notify_me": "M'aviser",
+    "enter_password": "Propriétaire? Entrez le mot de passe",
+    "password": "Mot de passe",
+    "submit": "Entrer"
+  },
+  "gift_card": {
+    "title": "Votre carte-cadeau",
+    "expired": "Cette carte-cadeau est expirée",
+    "expires_on": "Expire le {{ date }}",
+    "shop_now": "Magasiner",
+    "print": "Imprimer"
+  }
+}

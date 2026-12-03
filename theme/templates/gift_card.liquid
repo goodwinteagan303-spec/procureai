@@ -1,0 +1,31 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ 'gift_card.title' | t }} &ndash; {{ shop.name }}</title>
+    {% render 'css-variables' %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body class="template-gift-card">
+    <main class="page-width page-width--narrow section gift-card">
+      <h1 class="page-title">{{ shop.name }}</h1>
+      <p>{{ 'gift_card.title' | t }}</p>
+      <p class="gift-card__balance">{{ gift_card.balance | money_with_currency }}</p>
+      {%- if gift_card.enabled == false or gift_card.expired -%}
+        <p class="badge badge--muted">{{ 'gift_card.expired' | t }}</p>
+      {%- elsif gift_card.expires_on -%}
+        {%- assign expiry = gift_card.expires_on | date: format: 'date' -%}
+        <p class="muted">{{ 'gift_card.expires_on' | t: date: expiry }}</p>
+      {%- endif -%}
+      <p class="gift-card__code">{{ gift_card.code | format_code }}</p>
+      <p>
+        <a href="{{ shop.url }}" class="button button--primary">{{ 'gift_card.shop_now' | t }}</a>
+        <button type="button" class="button button--secondary" onclick="window.print()">{{ 'gift_card.print' | t }}</button>
+      </p>
+    </main>
+  </body>
+</html>

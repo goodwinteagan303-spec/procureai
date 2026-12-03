@@ -1,0 +1,30 @@
+{%- comment -%}
+  Progress toward free shipping. Threshold comes from theme settings (store currency).
+{%- endcomment -%}
+{%- liquid
+  assign threshold = settings.free_shipping_threshold | times: 100
+  assign total = cart.total_price
+-%}
+{%- if threshold > 0 -%}
+  {%- liquid
+    assign remaining = threshold | minus: total
+    if remaining > 0
+      assign percent = total | times: 100 | divided_by: threshold
+      assign remaining_formatted = remaining | money
+    else
+      assign percent = 100
+    endif
+  -%}
+  <div class="shipping-bar" role="status">
+    <p class="shipping-bar__text">
+      {%- if remaining > 0 -%}
+        {{ 'cart.free_shipping_remaining_html' | t: amount: remaining_formatted }}
+      {%- else -%}
+        {% render 'icon', name: 'check' %} {{ 'cart.free_shipping_unlocked' | t }}
+      {%- endif -%}
+    </p>
+    <div class="shipping-bar__track" aria-hidden="true">
+      <span class="shipping-bar__fill" style="width: {{ percent }}%"></span>
+    </div>
+  </div>
+{%- endif -%}

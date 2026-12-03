@@ -1,0 +1,72 @@
+{%- comment -%}
+  Product card for grids.
+  Params:
+  - product: product object (optional; renders a placeholder when blank)
+  - placeholder_index: number used to pick a placeholder illustration
+  - lazy: boolean, defaults to true
+{%- endcomment -%}
+{%- liquid
+  assign loading = 'lazy'
+  if lazy == false
+    assign loading = 'eager'
+  endif
+-%}
+{%- if product != blank -%}
+  {%- liquid
+    assign image = product.featured_media
+    assign hover_image = product.media[1]
+    assign on_sale = false
+    if product.compare_at_price > product.price
+      assign on_sale = true
+    endif
+  -%}
+  <article class="card">
+    <a href="{{ product.url }}" class="card__link">
+      <div class="card__media{% if hover_image.media_type == 'image' %} card__media--has-hover{% endif %}">
+        {%- if image -%}
+          {{
+            image.preview_image
+            | image_url: width: 800
+            | image_tag:
+              widths: '300,450,600,800',
+              sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+              loading: loading,
+              class: 'card__img'
+          }}
+          {%- if hover_image.media_type == 'image' -%}
+            {{
+              hover_image.preview_image
+              | image_url: width: 800
+              | image_tag:
+                widths: '300,450,600,800',
+                sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+                loading: 'lazy',
+                class: 'card__img card__img--hover'
+            }}
+          {%- endif -%}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'placeholder' }}
+        {%- endif -%}
+        {%- if product.available == false -%}
+          <span class="badge badge--muted card__badge">{{ 'products.sold_out' | t }}</span>
+        {%- elsif on_sale -%}
+          <span class="badge badge--sale card__badge">{{ 'products.sale' | t }}</span>
+        {%- endif -%}
+      </div>
+      <div class="card__body">
+        <h3 class="card__title">{{ product.title | escape }}</h3>
+        {% render 'price', product: product %}
+      </div>
+    </a>
+  </article>
+{%- else -%}
+  {%- assign placeholder_number = placeholder_index | default: 1 | modulo: 6 | plus: 1 -%}
+  {%- assign placeholder_name = 'product-' | append: placeholder_number -%}
+  <article class="card card--placeholder">
+    <div class="card__media">{{ placeholder_name | placeholder_svg_tag: 'placeholder' }}</div>
+    <div class="card__body">
+      <h3 class="card__title">{{ 'products.placeholder_title' | t }}</h3>
+      <div class="price"><span class="price__current">{{ 2999 | money_with_currency }}</span></div>
+    </div>
+  </article>
+{%- endif -%}
