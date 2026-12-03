@@ -25,7 +25,7 @@
     },
     "featured-collection": {
       "type": "featured-collection",
-      "settings": { "heading": "Best sellers", "collection": "", "products_to_show": 8, "columns": 4, "show_view_all": true }
+      "settings": { "heading": "Best sellers", "products_to_show": 8, "columns": 4, "show_view_all": true }
     },
     "story": {
       "type": "rich-text",
@@ -39,9 +39,9 @@
       "type": "testimonials",
       "disabled": true,
       "blocks": {
-        "review-1": { "type": "testimonial", "settings": { "quote": "<p>Paste a real customer review here.</p>", "author": "Customer name", "location": "", "rating": 5 } },
-        "review-2": { "type": "testimonial", "settings": { "quote": "<p>Paste a real customer review here.</p>", "author": "Customer name", "location": "", "rating": 5 } },
-        "review-3": { "type": "testimonial", "settings": { "quote": "<p>Paste a real customer review here.</p>", "author": "Customer name", "location": "", "rating": 5 } }
+        "review-1": { "type": "testimonial", "settings": { "quote": "<p>Paste a real customer review here.</p>", "author": "Customer name", "rating": 5 } },
+        "review-2": { "type": "testimonial", "settings": { "quote": "<p>Paste a real customer review here.</p>", "author": "Customer name", "rating": 5 } },
+        "review-3": { "type": "testimonial", "settings": { "quote": "<p>Paste a real customer review here.</p>", "author": "Customer name", "rating": 5 } }
       },
       "block_order": ["review-1", "review-2", "review-3"],
       "settings": { "heading": "What customers say" }
