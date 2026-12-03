@@ -1,0 +1,68 @@
+<section class="section section--surface" {{ section.shopify_attributes }}>
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="section__title section__title--center">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    <ul class="value-props" role="list">
+      {%- for block in section.blocks -%}
+        <li class="value-prop" {{ block.shopify_attributes }}>
+          <span class="value-prop__icon">{% render 'icon', name: block.settings.icon %}</span>
+          <h3 class="value-prop__title">{{ block.settings.title | escape }}</h3>
+          {%- if block.settings.text != blank -%}
+            <p class="value-prop__text">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Value propositions",
+  "class": "section-value-props",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    {
+      "type": "paragraph",
+      "content": "Only promise what you actually deliver. Misleading shipping, origin or 'duty-free' claims break the Competition Act and lead to chargebacks."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "select", "id": "icon", "label": "Icon",
+          "options": [
+            { "value": "truck", "label": "Truck" },
+            { "value": "return", "label": "Return" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "lock", "label": "Lock" },
+            { "value": "chat", "label": "Chat" },
+            { "value": "leaf", "label": "Maple leaf" },
+            { "value": "star", "label": "Star" },
+            { "value": "clock", "label": "Clock" }
+          ],
+          "default": "truck"
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Fast Canadian shipping" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Tracked delivery to every province and territory." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Value propositions",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "truck", "title": "Fast, tracked shipping", "text": "Tracking number emailed as soon as your order ships." } },
+        { "type": "item", "settings": { "icon": "return", "title": "30-day returns", "text": "Not right? Send it back within 30 days." } },
+        { "type": "item", "settings": { "icon": "lock", "title": "Secure checkout in CAD", "text": "Pay in Canadian dollars with the methods you trust." } },
+        { "type": "item", "settings": { "icon": "chat", "title": "Real human support", "text": "Email us and a person replies within one business day." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

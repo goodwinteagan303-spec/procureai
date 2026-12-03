@@ -1,0 +1,47 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": { "type": "title", "settings": {} },
+        "rating": { "type": "rating", "settings": {} },
+        "price": { "type": "price", "settings": { "show_tax_note": true } },
+        "variant_picker": { "type": "variant_picker", "settings": {} },
+        "buy_buttons": { "type": "buy_buttons", "settings": { "show_quantity": true, "show_dynamic_checkout": true } },
+        "delivery": { "type": "delivery_estimate", "settings": { "min_days": 3, "max_days": 7, "cutoff_hour": 14, "note": "Tracked shipping to all provinces and territories." } },
+        "trust": { "type": "trust_badges", "settings": { "badge_1": "Secure checkout in CAD", "badge_2": "30-day returns", "badge_3": "Real human support" } },
+        "description": { "type": "description", "settings": {} },
+        "shipping_tab": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Shipping",
+            "content": "<p>Orders are processed within 1–2 business days and delivered in 3–7 business days with tracking. Remote and northern addresses may take longer.</p>"
+          }
+        },
+        "returns_tab": {
+          "type": "collapsible",
+          "settings": {
+            "heading": "Returns",
+            "content": "<p>Return unused items within 30 days of delivery. Contact us with your order number to start a return.</p>"
+          }
+        }
+      },
+      "block_order": ["title", "rating", "price", "variant_picker", "buy_buttons", "delivery", "trust", "description", "shipping_tab", "returns_tab"],
+      "settings": {}
+    },
+    "related": {
+      "type": "featured-collection",
+      "settings": { "heading": "You may also like", "collection": "", "products_to_show": 4, "columns": 4, "show_view_all": false }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q-1": { "type": "question", "settings": { "question": "When will my order arrive?", "answer": "<p>Most orders arrive in 3–7 business days. You'll get tracking by email as soon as it ships.</p>" } },
+        "q-2": { "type": "question", "settings": { "question": "Can I return it?", "answer": "<p>Yes, unused items can be returned within 30 days of delivery.</p>" } }
+      },
+      "block_order": ["q-1", "q-2"],
+      "settings": { "heading": "Good to know" }
+    }
+  },
+  "order": ["main", "related", "faq"]
+}

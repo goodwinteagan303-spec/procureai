@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "eyebrow": "Shipped fast across Canada",
+        "heading": "Gear that makes Canadian winters easier",
+        "text": "<p>One clear sentence about the problem your products solve, and for whom.</p>",
+        "button_label": "Shop best sellers",
+        "overlay_opacity": 35,
+        "height": "medium",
+        "alignment": "left"
+      }
+    },
+    "value-props": {
+      "type": "value-props",
+      "blocks": {
+        "shipping": { "type": "item", "settings": { "icon": "truck", "title": "Fast, tracked shipping", "text": "Tracking number emailed as soon as your order ships." } },
+        "returns": { "type": "item", "settings": { "icon": "return", "title": "30-day returns", "text": "Not right? Send it back within 30 days." } },
+        "checkout": { "type": "item", "settings": { "icon": "lock", "title": "Secure checkout in CAD", "text": "Pay in Canadian dollars with the methods you trust." } },
+        "support": { "type": "item", "settings": { "icon": "chat", "title": "Real human support", "text": "Email us and a person replies within one business day." } }
+      },
+      "block_order": ["shipping", "returns", "checkout", "support"],
+      "settings": { "heading": "" }
+    },
+    "featured-collection": {
+      "type": "featured-collection",
+      "settings": { "heading": "Best sellers", "collection": "", "products_to_show": 8, "columns": 4, "show_view_all": true }
+    },
+    "story": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Why we started",
+        "text": "<p>Share your brand story here: who you are, which problem you kept running into, and why these products fix it. Shoppers buy from people, not faceless stores.</p>",
+        "alignment": "center"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "disabled": true,
+      "blocks": {
+        "review-1": { "type": "testimonial", "settings": { "quote": "<p>Paste a real customer review here.</p>", "author": "Customer name", "location": "", "rating": 5 } },
+        "review-2": { "type": "testimonial", "settings": { "quote": "<p>Paste a real customer review here.</p>", "author": "Customer name", "location": "", "rating": 5 } },
+        "review-3": { "type": "testimonial", "settings": { "quote": "<p>Paste a real customer review here.</p>", "author": "Customer name", "location": "", "rating": 5 } }
+      },
+      "block_order": ["review-1", "review-2", "review-3"],
+      "settings": { "heading": "What customers say" }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q-shipping": { "type": "question", "settings": { "question": "How long does shipping take?", "answer": "<p>Most orders arrive in 3–7 business days. You'll get a tracking number by email as soon as your order ships.</p>" } },
+        "q-where": { "type": "question", "settings": { "question": "Do you ship everywhere in Canada?", "answer": "<p>Yes, we ship to every province and territory. Remote and northern addresses can take a few extra days.</p>" } },
+        "q-tax": { "type": "question", "settings": { "question": "Are prices in Canadian dollars? What about tax?", "answer": "<p>All prices are in Canadian dollars. GST/HST (and PST where applicable) is calculated at checkout based on your province.</p>" } },
+        "q-returns": { "type": "question", "settings": { "question": "What is your return policy?", "answer": "<p>You can return unused items within 30 days of delivery. Contact us with your order number and we'll walk you through it.</p>" } },
+        "q-contact": { "type": "question", "settings": { "question": "How do I reach you?", "answer": "<p>Use our contact page or reply to your order confirmation email. A real person answers within one business day.</p>" } }
+      },
+      "block_order": ["q-shipping", "q-where", "q-tax", "q-returns", "q-contact"],
+      "settings": { "heading": "Questions? Answered." }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Get 10% off your first order",
+        "text": "<p>Join the list for new arrivals and members-only deals.</p>"
+      }
+    }
+  },
+  "order": ["hero", "value-props", "featured-collection", "story", "testimonials", "faq", "newsletter"]
+}

@@ -1,0 +1,20 @@
+{
+  "current": {
+    "color_background": "#FFFFFF",
+    "color_surface": "#F5F3EF",
+    "color_text": "#1B1F23",
+    "color_muted": "#5C6670",
+    "color_border": "#E2DED6",
+    "color_accent": "#B3261E",
+    "color_accent_contrast": "#FFFFFF",
+    "color_sale": "#B3261E",
+    "color_announcement_bg": "#1B1F23",
+    "color_announcement_text": "#FFFFFF",
+    "page_width": 1240,
+    "border_radius": 8,
+    "show_currency_code": true,
+    "cart_behavior": "message",
+    "free_shipping_threshold": 75,
+    "show_cart_note": false
+  }
+}

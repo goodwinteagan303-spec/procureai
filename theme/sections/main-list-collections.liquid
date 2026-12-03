@@ -1,0 +1,30 @@
+<section class="page-width section">
+  <h1 class="page-title">{{ 'collections.all_title' | t }}</h1>
+  <ul class="collection-grid" role="list">
+    {%- for collection in collections -%}
+      {%- if collection.products_count > 0 -%}
+        <li>
+          <a href="{{ collection.url }}" class="collection-card">
+            <div class="collection-card__media">
+              {%- assign image = collection.featured_image | default: collection.products.first.featured_media.preview_image -%}
+              {%- if image -%}
+                {{ image | image_url: width: 800 | image_tag: widths: '400,600,800', sizes: '(min-width: 750px) 33vw, 100vw', loading: 'lazy' }}
+              {%- else -%}
+                {{ 'collection-1' | placeholder_svg_tag: 'placeholder' }}
+              {%- endif -%}
+            </div>
+            <h2 class="collection-card__title">{{ collection.title | escape }}</h2>
+          </a>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Collections list page",
+  "class": "section-main-list-collections",
+  "settings": []
+}
+{% endschema %}
