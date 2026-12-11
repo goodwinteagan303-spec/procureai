@@ -46,8 +46,8 @@
           added: {{ 'products.added' | t | json }},
           viewCart: {{ 'products.view_cart' | t | json }},
           addError: {{ 'products.add_error' | t | json }},
-          save: {{ 'products.save' | t: percent: '{percent}' | json }},
-          deliveryEstimate: {{ 'products.delivery_estimate' | t: start: '{start}', end: '{end}' | json }}
+          save: {{ 'products.save' | t: percent: '__PERCENT__' | json }},
+          deliveryEstimate: {{ 'products.delivery_estimate' | t | json }}
         }
       };
     </script>

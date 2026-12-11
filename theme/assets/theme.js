@@ -167,7 +167,7 @@
         savings.hidden = !onSale;
         if (onSale) {
           var pct = Math.floor(((variant.compare_at_price - variant.price) * 100) / variant.compare_at_price);
-          savings.textContent = (strings.save || 'Save {percent}%').replace('{percent}', pct);
+          savings.textContent = (strings.save || 'Save __PERCENT__%').replace('__PERCENT__', pct);
         }
       }
     }
